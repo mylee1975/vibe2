@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding | 코딩은 이제 기분이다</title>
+    <style>
+        /* CSS 변수 설정 */
+        :root {
+            --bg-color: #0a0a0c;
+            --text-color: #ffffff;
+            --accent-color: #3d5aff;
+            --secondary-accent: #00f2fe;
+            --card-bg: #16161d;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 공통 레이아웃 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 헤더/네비게이션 */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: background 0.3s;
+        }
+
+        header.scrolled {
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--accent-color), var(--secondary-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-accent);
+        }
+
+        /* 히어로 섹션 */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0c 100%);
+        }
+
+        .hero-badge {
+            background: rgba(61, 90, 255, 0.1);
+            color: var(--accent-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            border: 1px solid var(--accent-color);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: #888;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, var(--accent-color), var(--secondary-accent));
+            color: white;
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(61, 90, 255, 0.3);
+            transition: var(--transition);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 25px rgba(61, 90, 255, 0.4);
+        }
+
+        /* 특징 섹션 */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary-accent);
+        }
+
+        /* 푸터 */
+        footer {
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #555;
+        }
+
+        /* 반응형 모바일 */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-title { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">VIBE CODING</div>
+                <div class="nav-links">
+                    <a href="#hero">홈</a>
+                    <a href="#about">철학</a>
+                    <a href="#features">특징</a>
+                    <a href="#contact">시작하기</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" class="visible">
+        <div class="hero-badge">AI-Driven Development Era</div>
+        <h1 class="hero-title">로직보다<br><strong>분위기</strong>에 집중하라</h1>
+        <p class="hero-desc">복잡한 구문보다는 의도에 집중하세요. 당신의 '바이브'를 이해하는 코딩의 미래, 지금 경험해보세요.</p>
+        <a href="#about" class="cta-button">Vibe 타러 가기</a>
+    </section>
+
+    <section id="about" class="container">
+        <h2 class="section-title">What is Vibe Coding?</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>의도 중심 설계</h3>
+                <p>세세한 세미콜론의 위치를 고민하는 대신, 서비스가 나아가야 할 전체적인 그림과 기능을 AI에게 설명합니다.</p>
+            </div>
+            <div class="card">
+                <h3>폭발적인 속도</h3>
+                <p>보일러플레이트 코드를 짜는 시간은 끝났습니다. 아이디어가 떠오른 순간 결과물을 눈앞에 확인하세요.</p>
+            </div>
+            <div class="card">
+                <h3>창의성 극대화</h3>
+                <p>디테일은 AI에게 맡기고, 당신은 사용자 경험과 비즈니스의 본질적인 가치에만 집중할 수 있습니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="container">
+        <h2 class="section-title">주요 특징</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>01. 자연어 코딩</h3>
+                <p>인간의 언어로 명령하고 코드로 응답받는 직관적인 워크플로우를 제공합니다.</p>
+            </div>
+            <div class="card">
+                <h3>02. 실시간 피드백</h3>
+                <p>수정 사항이 생기면 '분위기'만 바꿔보세요. AI가 즉시 전체 로직을 재구성합니다.</p>
+            </div>
+            <div class="card">
+                <h3>03. 기술 스택 무관</h3>
+                <p>특정 언어에 국한되지 않습니다. 당신의 의도가 곧 기술 스택이 됩니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <p>&copy; 2026 Vibe Coding. Built with Vibe & AI.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. 스크롤 시 헤더 배경 변경
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 2. 부드러운 스크롤 애니메이션 (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // 3. 네비게이션 클릭 시 부드러운 이동 (선택적 보강)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
